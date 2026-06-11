@@ -1,0 +1,70 @@
+# ============================================================
+# batch-dpi-converter 项目的 Git 忽略规则
+# 目的：避免将运行产物、系统垃圾、IDE 临时文件提交到仓库
+# ============================================================
+
+# ---------- 运行时产物（用户实际操作时生成） ----------
+# input/ 是用户放置待处理图片的目录，output/ 是脚本输出目录
+# 仓库内不跟踪用户上传的真实图片数据
+input/*
+!input/.gitkeep
+output/*
+!output/.gitkeep
+
+# ---------- Python 运行时垃圾 ----------
+__pycache__/          # Python 字节码缓存目录
+*.py[cod]             # .pyc / .pyo / .pyd 编译产物
+*.so                  # C 扩展编译产物
+*.egg-info/           # egg 元信息
+.Python               # Python 虚拟环境标记
+.venv/                # 虚拟环境目录
+venv/                 # 虚拟环境目录（备选命名）
+env/                  # 虚拟环境目录（备选命名）
+
+# ---------- macOS 系统垃圾（开发者在 macOS 上会产生） ----------
+.DS_Store             # Finder 目录元数据
+.AppleDouble          # 资源 fork 备份
+.LSOverride           # 旧版 macOS 文件覆盖标记
+._*                   # 通配：所有资源 fork 文件
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# ---------- Windows / Linux 系统垃圾（跨平台兼容） ----------
+Thumbs.db             # Windows 缩略图缓存
+ehthumbs.db
+Desktop.ini
+*~                    # Linux/Vim 备份文件
+
+# ---------- IDE / 编辑器临时文件 ----------
+.idea/                # JetBrains (PyCharm / IntelliJ)
+.vscode/              # VS Code 工作区配置（可选：若团队共享则提交）
+*.swp                 # Vim 交换文件
+*.swo                 # Vim 交换文件
+*.iml                 # IntelliJ 模块文件
+*.sublime-project     # Sublime Text 项目
+*.sublime-workspace
+.project              # Eclipse
+.classpath
+.settings/
+
+# ---------- 日志与临时文件 ----------
+*.log
+*.tmp
+*.bak
+*.swp
+.cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ---------- 敏感信息（绝不能提交） ----------
+.env                  # 环境变量（可能含 API Key / Token）
+*.pem
+*.key
+credentials.json
+secrets.yaml
